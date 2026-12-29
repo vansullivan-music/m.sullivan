@@ -21,7 +21,6 @@ header { padding: 48px 20px 0; text-align: center; }
 h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; }
 h1 a { color: #000; text-decoration: none; }
 nav { display: flex; justify-content: center; gap: 28px; }
-[aria-current] { color: #000; text-decoration: none; }
 
 /* Series dropdown */
 details { position: relative; }
@@ -42,11 +41,15 @@ summary::after { content: "\25BE"; display: inline-block; margin-left: 4px; }
   border: 2px outset #E0E0E0;
 }
 #series-list a { display: block; padding: 4px 24px; }
+#series-list [aria-current] { color: #000; text-decoration: none; }
 
 /* Centered column. The wide side margins come from this max-width. */
 main { width: 60%; max-width: 860px; margin: 40px auto 96px; }
-main.text { max-width: 520px; }
 h2 { margin: 0 0 32px; font-size: 16px; font-weight: normal; text-align: center; }
+
+/* About page: text runs flush left, with only the old browser-default 8px margin. */
+main.text { width: auto; max-width: 640px; margin-left: 8px; margin-right: 8px; }
+.text h2 { margin-bottom: 16px; text-align: left; }
 
 /* Artwork is fitted inside each square cell, never cropped. */
 #grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
