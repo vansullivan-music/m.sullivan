@@ -17,10 +17,28 @@ a:active, summary:active, .controls button:active { color: #EE0000; }
 :focus-visible { outline: 1px dotted #000; outline-offset: 3px; }
 
 /* Header */
-header { padding: 48px 20px 0; text-align: center; }
-h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; }
-h1 a { color: #000; text-decoration: none; }
-nav { display: flex; justify-content: center; gap: 28px; }
+header { padding: 8px 8px 0; }
+h1 { margin: 0 0 8px; font-size: 24px; line-height: 1; }
+nav { display: flex; gap: 20px; }
+
+/* Logo bar: black on white, white on black, then a stepped fade to black. */
+h1 a { display: flex; border: 1px solid #000; color: #000; text-decoration: none; }
+h1 span { padding: 7px 9px; }
+.logo-first { background: #fff; }
+.logo-last { background: #000; color: #fff; }
+h1 a::after {
+  content: "";
+  flex: 1;
+  background: linear-gradient(to right,
+    #ffffff 0% 3.125%, #f7f7f7 3.125% 6.25%, #efefef 6.25% 9.375%, #e6e6e6 9.375% 12.5%,
+    #dedede 12.5% 15.625%, #d6d6d6 15.625% 18.75%, #cecece 18.75% 21.875%, #c5c5c5 21.875% 25%,
+    #bdbdbd 25% 28.125%, #b5b5b5 28.125% 31.25%, #adadad 31.25% 34.375%, #a5a5a5 34.375% 37.5%,
+    #9c9c9c 37.5% 40.625%, #949494 40.625% 43.75%, #8c8c8c 43.75% 46.875%, #848484 46.875% 50%,
+    #7b7b7b 50% 53.125%, #737373 53.125% 56.25%, #6b6b6b 56.25% 59.375%, #636363 59.375% 62.5%,
+    #5a5a5a 62.5% 65.625%, #525252 65.625% 68.75%, #4a4a4a 68.75% 71.875%, #424242 71.875% 75%,
+    #3a3a3a 75% 78.125%, #313131 78.125% 81.25%, #292929 81.25% 84.375%, #212121 84.375% 87.5%,
+    #191919 87.5% 90.625%, #101010 90.625% 93.75%, #080808 93.75% 96.875%, #000000 96.875% 100%);
+}
 
 /* Series dropdown */
 details { position: relative; }
@@ -31,8 +49,7 @@ summary::after { content: "\25BE"; display: inline-block; margin-left: 4px; }
   position: absolute;
   z-index: 1;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   margin: 4px 0 0;
   padding: 6px 0;
   list-style: none;
@@ -75,7 +92,6 @@ dialog p { margin: 0; }
 .controls button { padding: 0; border: 0; background: none; font: inherit; }
 
 @media (max-width: 700px) {
-  header { padding-top: 32px; }
   main { width: 76%; }
   #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   dialog { padding: 14px; }

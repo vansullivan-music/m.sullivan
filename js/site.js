@@ -32,7 +32,7 @@ if (grid) {
   const works = current.works;
   let index = 0;
 
-  document.title = current.name + " - M. SULLIVAN";
+  document.title = current.name + " - M. Sullivan";
   document.getElementById("series-title").textContent = current.name;
 
   const show = (i) => {
