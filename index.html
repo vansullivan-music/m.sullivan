@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. SULLIVAN</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1><a href="index.html">M. SULLIVAN</a></h1>
+  <nav>
+    <details id="series-menu">
+      <summary>Series</summary>
+      <ul id="series-list"></ul>
+    </details>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <h2 id="series-title"></h2>
+  <div id="grid"></div>
+  <noscript><p>Please turn on JavaScript to view the artwork.</p></noscript>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <img id="viewer-image" alt="">
+  <p id="viewer-title"></p>
+  <p id="viewer-dimensions"></p>
+  <p class="controls">
+    <button type="button" id="previous">Previous</button>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="close">Close</button>
+  </p>
+</dialog>
+
+<script src="js/artwork.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
